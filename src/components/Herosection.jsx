@@ -94,8 +94,8 @@ const HeroSection = forwardRef(({ scrollToProjects }, ref) => {
           className="flex flex-row flex-wrap items-center justify-center gap-12 mt-24"
         >
           {[
-            ["800+", "CODING PROBLEMS SOLVED"],
-            ["10", "Projects"],
+            ["1000+", "CODING PROBLEMS SOLVED"],
+            ["10+", "Projects"],
             ["20+", "Technologies"],
           ].map(([value, text], index) => (
             <motion.div
