@@ -42,10 +42,10 @@ const ContactSection = forwardRef((props, ref) => {
     <section
       ref={ref}
       id="contact"
-      className="bg-black text-white min-h-screen flex flex-col justify-between py-20 px-6 md:px-12 relative overflow-hidden"
+      className="bg-canvas text-ink min-h-screen flex flex-col justify-between py-20 px-6 md:px-12 relative overflow-hidden"
     >
       {/* Background glow effect */}
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-1/2 h-1/2 bg-red-900 opacity-40 blur-3xl rounded-full"></div>
+      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-1/2 h-1/2 bg-glow blur-3xl rounded-full"></div>
 
       <div className="max-w-6xl mx-auto w-full relative z-10 flex-1 flex flex-col justify-center">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
@@ -69,7 +69,7 @@ const ContactSection = forwardRef((props, ref) => {
 
           {/* Content Section */}
           <div className="lg:w-2/3 text-center lg:text-left">
-            <h2 className="text-4xl md:text-6xl font-bold mb-8 bg-gradient-to-r from-white to-red-600 text-transparent bg-clip-text">
+            <h2 className="text-4xl md:text-6xl font-bold mb-8 heading-gradient">
               GET IN TOUCH
             </h2>
 
@@ -85,7 +85,7 @@ const ContactSection = forwardRef((props, ref) => {
                     name="name"
                     placeholder="Your Name"
                     required
-                    className="w-full p-4 bg-black/30 backdrop-blur-sm border border-white/20 rounded-lg focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all"
+                    className="w-full p-4 bg-field backdrop-blur-sm border border-edge rounded-lg focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all"
                   />
                 </div>
                 <div className="relative z-10">
@@ -94,7 +94,7 @@ const ContactSection = forwardRef((props, ref) => {
                     name="email"
                     placeholder="Your Email"
                     required
-                    className="w-full p-4 bg-black/30 backdrop-blur-sm border border-white/20 rounded-lg focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all"
+                    className="w-full p-4 bg-field backdrop-blur-sm border border-edge rounded-lg focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all"
                   />
                 </div>
               </div>
@@ -104,7 +104,7 @@ const ContactSection = forwardRef((props, ref) => {
                   placeholder="Your Message"
                   rows="5"
                   required
-                  className="w-full p-4 bg-black/30 backdrop-blur-sm border border-white/20 rounded-lg focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all"
+                  className="w-full p-4 bg-field backdrop-blur-sm border border-edge rounded-lg focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all"
                 />
               </div>
               <button
@@ -215,9 +215,9 @@ const ContactSection = forwardRef((props, ref) => {
       </div>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-white/10 mt-20 pt-8">
+      <footer className="relative z-10 border-t border-edge mt-20 pt-8">
         <div className="max-w-6xl mx-auto text-center">
-          <p className="text-gray-400 text-sm">
+          <p className="text-muted text-sm">
             © {currentYear} KRATIN AGGARWAL. Built with love using React &
             Tailwind — pixel by pixel.
           </p>

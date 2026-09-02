@@ -3,6 +3,94 @@ body {
   font-family: "Jost";
 }
 
+/*
+ * Theme. Dark is the default, so the site looks the same as before if the
+ * class is missing. Every surface reads from these, which is why a component
+ * can write `bg-canvas` and never think about which theme is on.
+ */
+:root {
+  --canvas: #000000;
+  --ink: #ffffff;
+  --muted: #9ca3af;
+  --panel: rgba(0, 0, 0, 0.5);
+  --panel-solid: #0a0a0a;
+  --edge: rgba(255, 255, 255, 0.1);
+  --glow: #7f1d1d;
+  --glow-opacity: 0.4;
+  --field: rgba(0, 0, 0, 0.3);
+  --icon: #fca5a5;
+}
+
+html.light {
+  --canvas: #f4f4f5;
+  --ink: #18181b;
+  --muted: #52525b;
+  --panel: rgba(255, 255, 255, 0.72);
+  --panel-solid: #ffffff;
+  --edge: rgba(24, 24, 27, 0.12);
+  --glow: #f87171;
+  --glow-opacity: 0.22;
+  --field: rgba(255, 255, 255, 0.7);
+  --icon: #b91c1c;
+}
+
+html {
+  background-color: var(--canvas);
+}
+
+@layer utilities {
+  .bg-canvas {
+    background-color: var(--canvas);
+  }
+  .text-ink {
+    color: var(--ink);
+  }
+  .text-muted {
+    color: var(--muted);
+  }
+  .bg-panel {
+    background-color: var(--panel);
+  }
+  .bg-panel-solid {
+    background-color: var(--panel-solid);
+  }
+  .bg-field {
+    background-color: var(--field);
+  }
+  .border-edge {
+    border-color: var(--edge);
+  }
+  .bg-glow {
+    background-color: var(--glow);
+    opacity: var(--glow-opacity);
+  }
+
+  /* Headings fade from the text colour into red, so they work in both themes. */
+  .heading-gradient {
+    background-image: linear-gradient(to right, var(--ink), #dc2626);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Softens the cut where clamped text is truncated, into the card colour. */
+  .fade-bottom::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2rem;
+    background-image: linear-gradient(to bottom, transparent, var(--panel-solid));
+    pointer-events: none;
+  }
+
+  /* Resting colour for the tech stack icons, before the brand colour on hover. */
+  .tech-icon {
+    color: var(--icon);
+  }
+}
+
 @tailwind utilities;
 
 @layer utilities {

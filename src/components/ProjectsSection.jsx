@@ -17,7 +17,7 @@ const ProjectsSection = React.forwardRef((props, ref) => {
     <section
       id="projects"
       ref={ref}
-      className="bg-black text-white py-20 px-6 md:px-12 relative overflow-hidden"
+      className="bg-canvas text-ink py-20 px-6 md:px-12 relative overflow-hidden"
     >
       <div className="max-w-6xl mx-auto relative z-10">
         <motion.h2
@@ -25,7 +25,7 @@ const ProjectsSection = React.forwardRef((props, ref) => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="text-4xl md:text-6xl font-bold mb-16 text-center bg-gradient-to-r from-white to-red-600 text-transparent bg-clip-text"
+          className="text-4xl md:text-6xl font-bold mb-16 text-center heading-gradient"
         >
           FEATURED WORK
         </motion.h2>
@@ -79,7 +79,7 @@ const ProjectCard = ({ project }) => {
       transition={{ duration: 0.6 }}
       viewport={{ once: true, margin: "0px 0px -100px 0px" }}
       className="group relative bg-gradient-to-br from-black/80 to-red-900/20 rounded-2xl p-6 
-            border border-white/10 hover:border-red-400/30 transition-all duration-3000 cursor-pointer"
+            border border-edge hover:border-red-400/30 transition-all duration-3000 cursor-pointer"
     >
       <div className="flex flex-col h-full">
         {/* Header */}

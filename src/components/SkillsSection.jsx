@@ -20,10 +20,28 @@ import {
   SiGithub,
   SiNpm,
   SiStreamlit,
-  SiDocker
+  SiDocker,
+  SiOpenai,
+  SiClaude,
+  SiGooglegemini,
+  SiLangchain,
+  SiFastapi,
+  SiAmazonwebservices,
+  SiNginx
 } from "react-icons/si";
 import { BiLogoVisualStudio } from "react-icons/bi";
 import { RiTailwindCssFill, RiNextjsFill } from "react-icons/ri";
+
+// Hover colours are the brand ones, except where a brand is pure black or
+// white and would vanish in one of the two themes.
+const genAiTools = [
+  { Icon: SiPython, color: "#3776AB" },
+  { Icon: SiOpenai, color: "#10A37F" },
+  { Icon: SiClaude, color: "#D97757" },
+  { Icon: SiGooglegemini, color: "#8E75FF" },
+  { Icon: SiLangchain, color: "#2F7A6E" },
+  { Icon: SiFastapi, color: "#009688" },
+];
 
 const frontendTools = [
   { Icon: SiHtml5, color: "#E34F26" },
@@ -31,13 +49,13 @@ const frontendTools = [
   { Icon: RiTailwindCssFill, color: "#38BDF8" },
   { Icon: SiJavascript, color: "#F7DF1E" },
   { Icon: SiReact, color: "#61DAFB" },
-  { Icon: RiNextjsFill, color: "#333333" },
+  { Icon: RiNextjsFill, color: "#6E7681" },
 ];
 
 const backendTools = [
   { Icon: SiPython, color: "#3776AB" },
   { Icon: SiNodedotjs, color: "#339933" },
-  { Icon: SiExpress, color: "#000000" },
+  { Icon: SiExpress, color: "#6E7681" },
   { Icon: SiMysql, color: "#4479A1" },
   { Icon: SiMongodb, color: "#47A248" },
 ];
@@ -49,11 +67,13 @@ const designTools = [
 ];
 
 const devTools = [
-  { Icon: SiDocker, color: "#2496ED" }, // Docker added here
+  { Icon: SiAmazonwebservices, color: "#FF9900" },
+  { Icon: SiNginx, color: "#009639" },
+  { Icon: SiDocker, color: "#2496ED" },
   { Icon: BiLogoVisualStudio, color: "#16ADEE" },
   { Icon: SiPostman, color: "#FF6C37" },
   { Icon: SiGit, color: "#F05032" },
-  { Icon: SiGithub, color: "#181717" },
+  { Icon: SiGithub, color: "#6E7681" },
   { Icon: SiNpm, color: "#CB3837" },
   { Icon: SiStreamlit, color: "#FF4B4B" },
 ];
@@ -88,15 +108,15 @@ const SkillsSection = forwardRef((props, ref) => {
     <motion.section
       ref={ref}
       id="skills"
-      className="bg-black text-white min-h-screen flex items-center py-20 px-6 md:px-12 relative overflow-hidden"
+      className="bg-canvas text-ink min-h-screen flex items-center py-20 px-6 md:px-12 relative overflow-hidden"
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.5 }}
     >
-      <motion.div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-1/2 h-1/2 bg-red-900 opacity-40 blur-3xl rounded-full" />
+      <motion.div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-1/2 h-1/2 bg-glow blur-3xl rounded-full" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         <motion.h2
-          className="text-4xl md:text-6xl font-bold mb-16 text-center bg-gradient-to-r from-white to-red-600 text-transparent bg-clip-text"
+          className="text-4xl md:text-6xl font-bold mb-16 text-center heading-gradient"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
@@ -106,6 +126,8 @@ const SkillsSection = forwardRef((props, ref) => {
         </motion.h2>
 
         <div className="flex flex-col gap-8 hover:cursor-pointer">
+          {/* Generative AI Card */}
+          <TechCard title="Generative AI & Python" tools={genAiTools} />
           {/* Frontend Card */}
           <TechCard title="Frontend Development" tools={frontendTools} />
           {/* Backend Card */}
@@ -123,7 +145,7 @@ const SkillsSection = forwardRef((props, ref) => {
 // Reusable TechCard component
 const TechCard = ({ title, tools }) => (
   <motion.div
-    className="p-6 bg-black/50 backdrop-blur-sm border border-white/10 rounded-xl shadow-red-300/30 shadow-lg transition-all duration-300 flex flex-col md:flex-row gap-6"
+    className="p-6 bg-panel backdrop-blur-sm border border-edge rounded-xl shadow-red-300/30 shadow-lg transition-all duration-300 flex flex-col md:flex-row gap-6"
     variants={cardVariants}
     initial="offscreen"
     whileInView="onscreen"
@@ -134,7 +156,7 @@ const TechCard = ({ title, tools }) => (
     }}
   >
     <div className="md:w-1/4">
-      <h3 className="text-xl font-bold bg-gradient-to-r from-white to-red-600 text-transparent bg-clip-text">
+      <h3 className="text-xl font-bold heading-gradient">
         {title}
       </h3>
     </div>
@@ -161,7 +183,7 @@ const TechCard = ({ title, tools }) => (
               color: color,
               transition: { duration: 0.2 },
             }}
-            className="cursor-pointer text-red-300"
+            className="cursor-pointer tech-icon"
           >
             <Icon className="h-8 md:h-10 w-auto flex-shrink-0 text-current" />
           </motion.div>

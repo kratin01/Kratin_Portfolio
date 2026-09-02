@@ -23,7 +23,7 @@ const LoadingScreen = () => {
   }, []);
 
   return (
-    <div className="fixed inset-0 z-[100] flex flex-col justify-center items-center bg-black">
+    <div className="fixed inset-0 z-[100] flex flex-col justify-center items-center bg-canvas">
       <h1 className="text-4xl md:text-5xl font-serif font-bold text-[#ef4444] opacity-90 transition-opacity duration-500">
         {greeting}
       </h1>

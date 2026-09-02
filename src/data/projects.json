@@ -1,5 +1,30 @@
 [
   {
+    "id": 12,
+    "featured": true,
+    "name": "SaarthiOS",
+    "description": "An agentic life tracker you talk to in plain English. One sentence like 'spent 250 on lunch and had 2 rotis' is parsed by an LLM orchestrator, routed to the right agents, validated against strict Zod schemas, and saved. Tracks money, meals and investments, reads bank statement PDFs and bills, fetches live share prices, and lets users define their own agents. Runs on AWS EC2 behind Cloudflare, and installs as an app.",
+    "github": "https://github.com/kratin01/SaarthiOS",
+    "live": "https://saarthios.space/",
+    "tech": [
+      "Gemini AI",
+      "React",
+      "TypeScript",
+      "Node.js",
+      "MongoDB",
+      "Zod",
+      "Express.js",
+      "Tailwind CSS",
+      "Recharts",
+      "AWS EC2",
+      "Nginx",
+      "Cloudflare",
+      "PM2",
+      "JWT",
+      "PWA"
+    ]
+  },
+  {
     "id": 11,
     "featured": true,
     "name": "DevConnect",

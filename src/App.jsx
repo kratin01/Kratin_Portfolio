@@ -74,7 +74,7 @@ export default function App() {
                 <Navbar sectionRefs={sectionRefs} />
                 <Suspense
                   fallback={
-                    <div className="min-h-screen bg-black flex items-center justify-center">
+                    <div className="min-h-screen bg-canvas flex items-center justify-center">
                       <PacmanLoader
                         color="#ef4444"
                         loading={true}
@@ -110,7 +110,7 @@ export default function App() {
           element={
             <Suspense
               fallback={
-                <div className="min-h-screen bg-black flex items-center justify-center">
+                <div className="min-h-screen bg-canvas flex items-center justify-center">
                   <PacmanLoader
                     color="#ef4444"
                     loading={true}
@@ -130,7 +130,7 @@ export default function App() {
           element={
             <Suspense
               fallback={
-                <div className="min-h-screen bg-black flex items-center justify-center">
+                <div className="min-h-screen bg-canvas flex items-center justify-center">
                   <PacmanLoader
                     color="#ef4444"
                     loading={true}

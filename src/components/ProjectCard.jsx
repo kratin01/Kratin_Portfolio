@@ -72,13 +72,13 @@ const ProjectCard = React.memo(
         )}
 
         {/* Card Content */}
-        <div className="relative h-full bg-black/95 rounded-2xl p-6 backdrop-blur-sm">
+        <div className="relative h-full bg-panel-solid rounded-2xl p-6 backdrop-blur-sm">
           <div className="flex flex-col h-full">
             <h3 className="text-2xl font-bold mb-2 text-red-400 line-clamp-2">
               {project.name}
             </h3>
 
-            <p className="text-gray-400 mb-4 line-clamp-4 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-8 after:bg-gradient-to-b from-transparent to-black/95">
+            <p className="text-muted mb-4 line-clamp-4 relative fade-bottom">
               {project.description}
             </p>
 

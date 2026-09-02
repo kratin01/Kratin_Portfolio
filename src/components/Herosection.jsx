@@ -4,10 +4,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 
 const TITLES = [
-  "MERN DEVELOPER",
+  "SOFTWARE DEVELOPER",
+  "GENAI DEVELOPER",
+  "FULL STACK ENGINEER",
   "DSA ENTHUSIAST",
-  "COMPETITIVE PROGRAMMER",
-  "DESIGNER",
 ];
 
 const HeroSection = forwardRef(({ scrollToProjects }, ref) => {
@@ -21,10 +21,10 @@ const HeroSection = forwardRef(({ scrollToProjects }, ref) => {
   return (
     <section
       ref={ref}
-      className="bg-black text-white min-h-screen flex items-center py-20 px-6 md:px-12 relative overflow-hidden"
+      className="bg-canvas text-ink min-h-screen flex items-center py-20 px-6 md:px-12 relative overflow-hidden"
     >
       {/* Static background elements */}
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-1/2 h-1/2 bg-red-900 opacity-40 blur-3xl rounded-full"></div>
+      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-1/2 h-1/2 bg-glow blur-3xl rounded-full"></div>
 
       <div className="max-w-6xl mx-auto w-full relative z-10">
         {/* Name and Title */}
@@ -37,6 +37,16 @@ const HeroSection = forwardRef(({ scrollToProjects }, ref) => {
           >
             KRATIN AGGARWAL
           </motion.h1>
+
+          <motion.p
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.3, duration: 0.6 }}
+            className="text-sm md:text-base tracking-[0.2em] uppercase text-muted mb-6"
+          >
+            Software Developer{" "}
+            <span className="text-red-400">@ OpenText</span>
+          </motion.p>
 
           <motion.div
             initial={{ opacity: 0 }}
@@ -52,7 +62,7 @@ const HeroSection = forwardRef(({ scrollToProjects }, ref) => {
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.5 }}
                 style={{ fontFamily: "Cinzel" }}
-                className="text-3xl md:text-5xl block text-transparent bg-clip-text bg-gradient-to-r from-white to-red-600 font-medium absolute"
+                className="text-3xl md:text-5xl block heading-gradient font-medium absolute"
               >
                 {TITLES[titleIndex]}
               </motion.p>
@@ -111,10 +121,10 @@ const HeroSection = forwardRef(({ scrollToProjects }, ref) => {
             >
               <div className="absolute -top-6 -left-6 w-16 h-16 border-2 border-red-600 rounded-full opacity-15"></div>
               <div className="absolute -bottom-6 -right-6 w-16 h-16 border-2 border-red-600 rounded-full opacity-15"></div>
-              <p className="text-4xl font-bold bg-gradient-to-r from-white to-red-600 text-transparent bg-clip-text">
+              <p className="text-4xl font-bold heading-gradient">
                 {value}
               </p>
-              <p className="text-sm text-gray-400 uppercase tracking-widest mt-2">
+              <p className="text-sm text-muted uppercase tracking-widest mt-2">
                 {text}
               </p>
             </motion.div>

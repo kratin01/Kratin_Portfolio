@@ -20,21 +20,33 @@ import { FaEarlybirds } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 import projects from "../data/projects.json"; // Import projects data
 import socialData from "../data/social.json";
+import BackButton from "../components/BackButton";
 
 // Data for skills
 const skills = {
-  languages: ["C/C++", "Python", "TypeScript", "JavaScript", "HTML/CSS", "SQL"],
+  languages: ["Python", "C/C++", "TypeScript", "JavaScript", "HTML/CSS", "SQL"],
+  // CSS `capitalize` only touches the first letter, so "AI" survives as-is.
+  "generative AI": [
+    "LLM Orchestration",
+    "Prompt Engineering",
+    "Structured Output",
+    "OpenAI",
+    "Claude",
+    "Gemini",
+    "LangChain",
+  ],
   frameworks: [
     "React.js",
     "Redux",
     "Node.js",
     "Express.js",
     "Next.js",
+    "FastAPI",
     "REST API",
     "Tailwind CSS",
   ],
   databases: ["MongoDB", "MySQL"],
-  tools: ["GitHub", "Docker", "Streamlit", "Postman", "Figma", "Canva"],
+  tools: ["GitHub", "Docker", "AWS", "Nginx", "Streamlit", "Postman", "Figma"],
 };
 
 const iconMap = {
@@ -47,12 +59,28 @@ const iconMap = {
 };
 
 // Data for education
+const experience = [
+  {
+    role: "Software Developer",
+    company: "OpenText",
+    period: "Jul 2026 - Present",
+    current: true,
+    notes: "Shipping production features, and working with Generative AI in Python.",
+  },
+  {
+    role: "Software Engineer Intern",
+    company: "OpenText",
+    period: "Jan 2026 - Jul 2026",
+    notes: "Converted to a full time role at the end of the internship.",
+  },
+];
+
 const education = [
   {
     degree: "B.Tech (CSE)",
     institution: "Indian Institute of Information Technology (IIIT) Kota",
     period: "2022 - 2026",
-    CGPA: "8.0",
+    CGPA: "8.07",
   },
   {
     degree: "Senior Secondary",
@@ -90,10 +118,11 @@ const commands = {
           Hi, I'm Kratin Aggarwal
         </p>
         <p className="text-sm sm:text-base leading-relaxed">
-          Final year Computer Science student at IIIT Kota with a passion for
-          building innovative web applications and exploring new technologies. I
-          also have a keen interest in Data Structures and Algorithms, and enjoy
-          solving complex problems.
+          Software Developer at OpenText and a Computer Science graduate from
+          IIIT Kota. I build full stack products end to end, and I am currently
+          going deep into Generative AI with Python, building agentic systems
+          where a model reasons about what to do while the code stays in charge
+          of what actually gets saved.
         </p>
         <div className="mt-4">
           <p className="text-yellow-400 text-sm sm:text-base font-medium">
@@ -186,6 +215,41 @@ const commands = {
                   {tech}
                 </span>
               ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    ),
+  },
+  exp: {
+    description: "Show my work experience",
+    aliases: ["experience", "e"],
+    fn: () => (
+      <div className="space-y-4 sm:space-y-6">
+        {experience.map((job, index) => (
+          <div key={index}>
+            <div className="p-3 sm:p-5 bg-gray-900/50 rounded-xl border border-gray-700 hover:border-green-400 transition-colors">
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-base sm:text-lg font-bold text-green-400 break-words">
+                  {job.role}
+                </h3>
+                {job.current && (
+                  <span className="px-2 py-0.5 bg-green-900/40 border border-green-500 rounded-full text-[10px] sm:text-xs uppercase tracking-wider">
+                    current
+                  </span>
+                )}
+              </div>
+              <p className="mt-2 text-gray-200 text-sm sm:text-base leading-relaxed">
+                {job.company}
+              </p>
+              <p className="mt-1 text-gray-400 text-xs sm:text-sm leading-relaxed">
+                {job.notes}
+              </p>
+              <div className="mt-3">
+                <span className="px-2 sm:px-3 py-1 bg-gray-800 rounded-full text-xs sm:text-sm">
+                  {job.period}
+                </span>
+              </div>
             </div>
           </div>
         ))}
@@ -575,8 +639,12 @@ const CLIMode = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 to-black text-white p-3 sm:p-4 md:p-6">
       <div className="max-w-6xl mx-auto">
+        <div className="mb-4 sm:mb-6">
+          <BackButton tone="dark" label="Back to portfolio" />
+        </div>
+
         {/* Header */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 sm:mb-6 md:mb-8">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 sm:mb-6 md:mb-8 gap-3">
           <div className="flex-1 min-w-0">
             <motion.h1
               initial={{ opacity: 0, y: -10 }}
@@ -597,7 +665,7 @@ const CLIMode = () => {
               transition={{ delay: 0.1 }}
               className="text-base sm:text-lg md:text-xl text-gray-300"
             >
-              DESIGNER & DEVELOPER
+              SOFTWARE DEVELOPER @ OPENTEXT
             </motion.p>
           </div>
           <motion.div
