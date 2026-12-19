@@ -3,8 +3,10 @@
     "id": 12,
     "featured": true,
     "name": "SaarthiOS",
-    "description": "An agentic life tracker you talk to in plain English. One sentence like 'spent 250 on lunch and had 2 rotis' is parsed by an LLM orchestrator, routed to the right agents, validated against strict Zod schemas, and saved. Tracks money, meals and investments, reads bank statement PDFs and bills, fetches live share prices, and lets users define their own agents. Runs on AWS EC2 behind Cloudflare, and installs as an app.",
+    "summary": "Log meals and expenses in one voice message, even when you mix Hindi and English.",
+    "description": "Say “Lunch mein do roti khayi, ₹250 lage” and SaarthiOS logs two rotis and a ₹250 expense. It also imports receipts and statements and tracks investments and subscriptions. It works with 11 AI providers. Zod validates each plan before the app writes to MongoDB.",
     "github": "https://github.com/kratin01/SaarthiOS",
+    "frontend": "https://github.com/kratin01/SaarthiOS_Web",
     "live": "https://saarthios.space/",
     "tech": [
       "Gemini AI",
@@ -28,6 +30,7 @@
     "id": 11,
     "featured": true,
     "name": "DevConnect",
+    "summary": "A community for developers with real-time chat and email notifications.",
     "description": "A social platform for developers with real-time chat, JWT authentication, RESTful APIs, and automated email notifications. Deployed on AWS EC2 with Nginx and PM2 for high availability.",
     "github": "https://github.com/kratin01/DevConnect",
     "live": "https://devconnect.services/",
@@ -42,22 +45,23 @@
       "Amazon SES",
       "Nginx",
       "PM2",
-      "TailwindCSS"
+      "Tailwind CSS"
     ]
   },
   {
     "id": 7,
     "featured": true,
     "name": "XpenseMate",
+    "summary": "Scan receipts, plan a budget and see where your money goes each month.",
     "description": "A full-stack personal finance manager to track expenses, manage budgets, and visualize spending. Features include authentication, transaction management, receipt OCR, analytics dashboard, and responsive UI.",
     "github": "https://github.com/kratin01/ExpenseMate",
     "live": "https://expensemate-i8ru.onrender.com/",
     "tech": [
-      "ReactJs",
-      "NodeJs",
-      "ExpressJs",
+      "React",
+      "Node.js",
+      "Express.js",
       "Tesseract.js",
-      "TailwindCSS",
+      "Tailwind CSS",
       "Vite",
       "MongoDB",
       "JWT"
@@ -67,6 +71,7 @@
     "id": 10,
     "featured": true,
     "name": "CodeTales",
+    "summary": "Draft blog posts with Gemini, organize them by category and publish from one dashboard.",
     "description": "A modern AI-powered blogging platform with secure admin panel, dynamic blog creation, category management, and AI-assisted content generation using Google Gemini AI. Built with React, Node.js, and MongoDB for a seamless reading and publishing experience.",
     "github": "https://github.com/kratin01/CodeTales",
     "live": "https://code-tales-six.vercel.app/",
@@ -75,7 +80,7 @@
       "Node.js",
       "Express.js",
       "MongoDB",
-      "TailwindCSS",
+      "Tailwind CSS",
       "Quill.js",
       "Google Gemini AI",
       "ImageKit",
@@ -86,6 +91,7 @@
     "id": 9,
     "featured": true,
     "name": "FitMe AI",
+    "summary": "A voice assistant that turns a conversation into a personalized fitness plan.",
     "description": "A personalized AI fitness assistant that creates tailored workout and diet plans using advanced conversational AI and voice interactions, offering real-time program generation and secure user management.",
     "github": "https://github.com/kratin01/FitMe-ai",
     "live": "https://fit-me-ai-nu.vercel.app/",
@@ -104,95 +110,103 @@
     "id": 8,
     "featured": true,
     "name": "ChitChat",
+    "summary": "Find people by name, see who’s online and exchange messages in real time.",
     "description": "A real-time messaging app for seamless worldwide communication. With user search, online status, and message timestamps, it's designed for efficient chatting anytime, anywhere.",
     "github": "https://github.com/kratin01/chitchat",
     "live": "https://chitchat-4kri.onrender.com/",
     "tech": [
-      "ReactJs",
-      "ExpressJs",
-      "mongoose",
-      "socket.io",
-      "zustand2",
-      "TailwindCSS",
+      "React",
+      "Express.js",
+      "Mongoose",
+      "Socket.io",
+      "Zustand",
+      "Tailwind CSS",
       "Framer Motion",
-      "React Router-Dom"
+      "React Router"
     ]
   },
   {
     "id": 6,
     "featured": true,
-    "name": "Find_Your_Recipe",
+    "name": "Find Your Recipe",
+    "summary": "Look up a dish and follow a step-by-step cooking video on YouTube.",
     "description": "This React app lets users quickly find recipes by entering a food item's name. Selecting a recipe redirects them to a YouTube video for easy, step-by-step cooking instructions.",
     "github": "https://github.com/kratin01/find-your-recipe",
     "live": "https://k-find-your-recipe.netlify.app/",
-    "tech": ["ReactJs", "YouTube API", "TailwindCSS", "Axios", "Edamam API"]
+    "tech": ["React", "YouTube API", "Tailwind CSS", "Axios", "Edamam API"]
   },
   {
     "id": 5,
     "featured": true,
-    "name": "To-do-List",
+    "name": "To-do List",
+    "summary": "A small React app for adding tasks, editing them and marking them complete.",
     "description": "This web-based to-do list app, built with React, helps you stay organized by allowing you to add, update, and mark tasks as completed. Its clean and user-friendly interface makes managing daily tasks simple and efficient.",
     "github": "https://github.com/kratin01/To-do-List",
     "live": "https://k-to-do-list.netlify.app/",
-    "tech": ["ReactJs", "TailwindCSS", "JavaScript", "React-Router-Dom"]
+    "tech": ["React", "Tailwind CSS", "JavaScript", "React Router"]
   },
   {
     "id": 4,
     "featured": false,
     "name": "Portfolio",
+    "summary": "Explore my projects and experience through a website or an interactive terminal.",
     "description": "A simple and responsive personal portfolio website to share my work, skills, and projects. Built with care using modern web technologies and a touch of smooth animations for a pleasant user experience.",
     "github": "https://github.com/kratin01/Kratin_Portfolio",
     "live": "https://kratin-aggarwal-portfolio.netlify.app/",
     "tech": [
-      "ReactJs",
-      "EmailJs",
+      "React",
+      "EmailJS",
       "Framer Motion",
-      "React Router-Dom",
-      "React-Hot-Toast",
-      "TailwindCSS"
+      "React Router",
+      "React Hot Toast",
+      "Tailwind CSS"
     ]
   },
   {
     "id": 3,
     "featured": false,
-    "name": "libra-link",
+    "name": "Libra Link",
+    "summary": "A shared library where readers can upload books and discover new titles.",
     "description": "Libra Link is a MERN stack project where users can discover books, log in, and upload their own books. It offers a simple platform for book sharing and exploration.",
     "github": "https://github.com/kratin01/libra-link",
     "live": "https://libra-link-frontend.vercel.app/",
     "tech": [
-      "ReactJs",
-      "ExpressJs",
+      "React",
+      "Express.js",
       "MongoDB",
-      "NodeJs",
+      "Node.js",
       "Swiper",
-      "TailwindCSS"
+      "Tailwind CSS"
     ]
   },
   {
     "id": 2,
     "featured": false,
-    "name": "Password-generator",
+    "name": "Password Generator",
+    "summary": "Choose a length and character types, then copy a generated password in one click.",
     "description": "This React app generates secure passwords with customizable length and character types (letters, numbers, special characters) and allows users to copy them to the clipboard. The UI is responsive and user-friendly.",
     "github": "https://github.com/kratin01/Password-generator",
     "live": "https://k-random-password-generator.netlify.app/",
-    "tech": ["ReactJs", "TailwindCSS", "JavaScript", "Clipboard API"]
+    "tech": ["React", "Tailwind CSS", "JavaScript", "Clipboard API"]
   },
   {
     "id": 1,
     "featured": false,
     "name": "Notes",
+    "summary": "Write, edit and format notes in the browser with Markdown.",
     "description": "This code builds a simple note-taking app where users can add, edit, and delete notes. It supports Markdown formatting, displaying rendered content when not in edit mode. A basic example of dynamic content using HTML, CSS, and JavaScript.",
     "github": "https://github.com/kratin01/Notes",
     "live": "https://kratin01.github.io/Notes/",
-    "tech": ["Html", "CSS", "JavaScript", "Marked", "Font Awesome"]
+    "tech": ["HTML", "CSS", "JavaScript", "Marked", "Font Awesome"]
   },
   {
     "id": 0,
     "featured": false,
-    "name": "Nike-Landing-Page",
+    "name": "Nike Landing Page",
+    "summary": "A product page with animated transitions and interactive particle effects.",
     "description": "Explore the Nike Landing Page – a fusion of sleek design and smooth Framer Motion animations for an immersive user experience. With seamless loading and eye-catching tsParticles effects, this site sets a new benchmark for interactive design. Clean, dynamic, and captivating.",
     "github": "https://github.com/kratin01/Nike-Landing-Page",
     "live": "https://k-nike-landing-page.netlify.app/",
-    "tech": ["ReactJs", "TailwindCSS", "Framer Motion", "Swiper", "tsParticles"]
+    "tech": ["React", "Tailwind CSS", "Framer Motion", "Swiper", "tsParticles"]
   }
 ]

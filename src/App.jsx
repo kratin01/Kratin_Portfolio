@@ -1,150 +1,74 @@
-import React, { useRef, lazy, Suspense, useState, useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Navbar from "./components/Navbar";
+import { lazy, Suspense, useCallback, useLayoutEffect, useRef, useState } from "react";
+import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
-import { PacmanLoader } from "react-spinners";
-import LoadingScreen from "./components/Loader";
+import Navbar from "./components/Navbar";
+import Loader from "./components/Loader";
+import HeroSection from "./components/Herosection";
+import ProjectsSection from "./components/ProjectsSection";
+import AboutSection from "./components/AboutSection";
+import SkillsSection from "./components/SkillsSection";
+import ContactSection from "./components/ContactSection";
 
-// Lazy-loaded components
-const HeroSection = lazy(() => import("./components/Herosection"));
-const AboutSection = lazy(() => import("./components/AboutSection"));
-const SkillsSection = lazy(() => import("./components/SkillsSection"));
-const ProjectsSection = lazy(() => import("./components/ProjectsSection"));
-const ContactSection = lazy(() => import("./components/ContactSection"));
 const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
 const CLIMode = lazy(() => import("./pages/CLIMode"));
 
-// Loader configuration
-const loaderOverride = {
-  display: "block",
-  margin: "0 auto",
-};
+function PageScroll() {
+  const { pathname } = useLocation();
+  const navigation = useNavigationType();
+  const homePosition = useRef(null);
+
+  useLayoutEffect(() => {
+    // Save the landing page position before React replaces it with a shorter page.
+    if (pathname === "/") {
+      if (navigation === "POP" && homePosition.current !== null) {
+        window.scrollTo({ top: homePosition.current, behavior: "instant" });
+      } else {
+        const id = window.location.hash.slice(1) || "home";
+        document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+      }
+      return () => { homePosition.current = window.scrollY; };
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname, navigation]);
+
+  return null;
+}
+
+function Portfolio({ replayIntro }) {
+  return (
+    <>
+      <a className="skip-link" href="#projects">Skip to projects</a>
+      <Navbar replayIntro={replayIntro} />
+      <main>
+        <HeroSection />
+        <ProjectsSection />
+        <AboutSection />
+        <SkillsSection />
+        <ContactSection />
+      </main>
+    </>
+  );
+}
 
 export default function App() {
-  // Create refs for all sections
-  const heroRef = useRef(null);
-  const aboutRef = useRef(null);
-  const skillsRef = useRef(null);
-  const projectsRef = useRef(null);
-  const contactRef = useRef(null);
-
-  // Array of refs for the navbar
-  const sectionRefs = [heroRef, aboutRef, skillsRef, projectsRef, contactRef];
-
-  // Loading state for initial delay
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 2500);
-    return () => clearTimeout(timer);
-  }, []);
+  // Leave direct section links and Back from the archive or terminal unobstructed.
+  const [intro, setIntro] = useState(() =>
+    window.location.pathname === "/" && ["", "#home"].includes(window.location.hash)
+  );
+  const finishIntro = useCallback(() => setIntro(false), []);
 
   return (
-    <Router>
-      <Toaster
-        position="top-center"
-        toastOptions={{
-          className: "!bg-gray-900 !text-white",
-          success: {
-            className: "!bg-green-700 !text-white",
-            iconTheme: {
-              primary: "#fff",
-              secondary: "#16a34a",
-            },
-          },
-          error: {
-            className: "!bg-red-700 !text-white",
-            iconTheme: {
-              primary: "#fff",
-              secondary: "#dc2626",
-            },
-          },
-        }}
-      />
-      <Routes>
-        <Route
-          path="/"
-          element={
-            isLoading ? (
-              <LoadingScreen />
-            ) : (
-              <>
-                <Navbar sectionRefs={sectionRefs} />
-                <Suspense
-                  fallback={
-                    <div className="min-h-screen bg-canvas flex items-center justify-center">
-                      <PacmanLoader
-                        color="#ef4444"
-                        loading={true}
-                        cssOverride={loaderOverride}
-                        size={50}
-                        aria-label="Loading..."
-                      />
-                    </div>
-                  }
-                >
-                  <>
-                    <HeroSection
-                      ref={heroRef}
-                      scrollToProjects={() =>
-                        projectsRef.current?.scrollIntoView({
-                          behavior: "smooth",
-                        })
-                      }
-                    />
-                    <AboutSection ref={aboutRef} />
-                    <SkillsSection ref={skillsRef} />
-                    <ProjectsSection ref={projectsRef} />
-                    <ContactSection ref={contactRef} />
-                  </>
-                </Suspense>
-              </>
-            )
-          }
-        />
-
-        <Route
-          path="/projects"
-          element={
-            <Suspense
-              fallback={
-                <div className="min-h-screen bg-canvas flex items-center justify-center">
-                  <PacmanLoader
-                    color="#ef4444"
-                    loading={true}
-                    cssOverride={loaderOverride}
-                    size={50}
-                    aria-label="Loading..."
-                  />
-                </div>
-              }
-            >
-              <ProjectsPage />
-            </Suspense>
-          }
-        />
-        <Route
-          path="/cli"
-          element={
-            <Suspense
-              fallback={
-                <div className="min-h-screen bg-canvas flex items-center justify-center">
-                  <PacmanLoader
-                    color="#ef4444"
-                    loading={true}
-                    cssOverride={loaderOverride}
-                    size={50}
-                  />
-                </div>
-              }
-            >
-              <CLIMode />
-            </Suspense>
-          }
-        />
-      </Routes>
-    </Router>
+    <BrowserRouter>
+      {intro && <Loader onFinish={finishIntro} />}
+      <Toaster position="top-center" />
+      <Suspense fallback={<div className="wrap section-block" role="status">Loading…</div>}>
+        <PageScroll />
+        <Routes>
+          <Route path="/" element={<Portfolio replayIntro={() => setIntro(true)} />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/cli" element={<CLIMode />} />
+        </Routes>
+      </Suspense>
+    </BrowserRouter>
   );
 }

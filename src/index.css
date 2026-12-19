@@ -1,161 +1,300 @@
 @import "tailwindcss";
-body {
-  font-family: "Jost";
-}
 
-/*
- * Theme. Dark is the default, so the site looks the same as before if the
- * class is missing. Every surface reads from these, which is why a component
- * can write `bg-canvas` and never think about which theme is on.
- */
+@font-face {
+  font-family: "DM Sans"; font-style: normal; font-weight: 100 1000;
+  font-display: swap; src: url("/fonts/dm-sans.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif"; font-style: normal; font-weight: 400;
+  font-display: swap; src: url("/fonts/instrument-serif.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif"; font-style: italic; font-weight: 400;
+  font-display: swap; src: url("/fonts/instrument-serif-it.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400;
+  font-display: swap; src: url("/fonts/ibm-plex-mono.woff2") format("woff2");
+}
 :root {
-  --canvas: #000000;
-  --ink: #ffffff;
-  --muted: #9ca3af;
-  --panel: rgba(0, 0, 0, 0.5);
-  --panel-solid: #0a0a0a;
-  --edge: rgba(255, 255, 255, 0.1);
-  --glow: #7f1d1d;
-  --glow-opacity: 0.4;
-  --field: rgba(0, 0, 0, 0.3);
-  --icon: #fca5a5;
+  color-scheme: dark;
+  --canvas: #0c0c0c;
+  --ink: #f2f0e9;
+  --muted: #adaeac;
+  --panel-solid: #171717;
+  --edge: #30302f;
+  --outline: #545451;
+  --field: #141414;
+  --coral: #ff532f;
+  --accent: #ff7353;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+  --serif: "Instrument Serif", Georgia, serif;
 }
-
 html.light {
-  --canvas: #f4f4f5;
-  --ink: #18181b;
-  --muted: #52525b;
-  --panel: rgba(255, 255, 255, 0.72);
-  --panel-solid: #ffffff;
-  --edge: rgba(24, 24, 27, 0.12);
-  --glow: #f87171;
-  --glow-opacity: 0.22;
-  --field: rgba(255, 255, 255, 0.7);
-  --icon: #b91c1c;
+  color-scheme: light;
+  --canvas: #f6f3eb;
+  --ink: #201d1c;
+  --muted: #5f5c58;
+  --panel-solid: #fffdf7;
+  --edge: #d9d5ca;
+  --outline: #bcb9b0;
+  --field: #fffdf7;
+  --accent: #b53019;
 }
-
 html {
-  background-color: var(--canvas);
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "DM Sans", system-ui, sans-serif;
+  scroll-padding-bottom: 108px;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: #ffb4a6; color: #191917; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+button, a { -webkit-tap-highlight-color: transparent; transition: background-color .2s, color .2s, border-color .2s; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+.wrap { width: min(85%, 1060px); margin-inline: auto; }
+.section-block { padding-block: clamp(56px, 6vw, 84px); border-top: 1px solid var(--edge); }
+.section-title {
+  font: 400 clamp(3rem, 5.2vw, 4.5rem)/1.08 var(--serif);
+  letter-spacing: -.035em;
+}
+.accent { color: var(--coral); }
+.skip-link {
+  position: fixed;
+  top: -5rem;
+  left: 1rem;
+  z-index: 10;
+  padding: .8rem 1rem;
+  background: var(--ink);
+  color: var(--canvas);
+}
+.skip-link:focus { top: 1rem; }
+
+/* The page loads behind the greeting, ready to use as soon as it closes. */
+html:has(.greeting[open]) { overflow: hidden; }
+.greeting {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  background: var(--canvas);
+  color: var(--coral);
+}
+.greeting button { display: grid; place-items: center; width: 100%; height: 100%; }
+.greeting button:focus-visible { outline: none; }
+.greeting button:focus-visible small { text-decoration: underline; text-underline-offset: .35em; }
+.greeting span { font: bold clamp(2.5rem, 5vw, 3rem)/1.45 Georgia, "Nirmala UI", serif; }
+.greeting small {
+  position: absolute;
+  bottom: calc(2rem + env(safe-area-inset-bottom));
+  font: .75rem var(--mono);
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .greeting span { animation: greet .15s ease-out; }
+  @keyframes greet { from { opacity: .35; transform: translateY(3px); } }
 }
 
-@layer utilities {
-  .bg-canvas {
-    background-color: var(--canvas);
-  }
-  .text-ink {
-    color: var(--ink);
-  }
-  .text-muted {
-    color: var(--muted);
-  }
-  .bg-panel {
-    background-color: var(--panel);
-  }
-  .bg-panel-solid {
-    background-color: var(--panel-solid);
-  }
-  .bg-field {
-    background-color: var(--field);
-  }
-  .border-edge {
-    border-color: var(--edge);
-  }
-  .bg-glow {
-    background-color: var(--glow);
-    opacity: var(--glow-opacity);
-  }
-
-  /* Headings fade from the text colour into red, so they work in both themes. */
-  .heading-gradient {
-    background-image: linear-gradient(to right, var(--ink), #dc2626);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  /* Softens the cut where clamped text is truncated, into the card colour. */
-  .fade-bottom::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 2rem;
-    background-image: linear-gradient(to bottom, transparent, var(--panel-solid));
-    pointer-events: none;
-  }
-
-  /* Resting colour for the tech stack icons, before the brand colour on hover. */
-  .tech-icon {
-    color: var(--icon);
+/* A compact masthead and the original bottom navigation. */
+.site-header, .top-links, .top-links > *, .dock, .dock a, .intro-actions, .intro-actions a {
+  display: flex;
+  align-items: center;
+}
+.site-header {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  padding: clamp(12px, 2.9vh, 32px) 4.5%;
+  justify-content: space-between;
+}
+.top-links { gap: clamp(16px, 2.2vw, 34px); font: .84rem var(--mono); }
+.top-links > * { min-height: 44px; gap: .3rem; }
+.top-links a svg { color: var(--muted); }
+.top-links button { justify-content: center; width: 44px; margin-inline: -8px -10px; }
+.top-links > :hover { color: var(--accent); }
+.wave-mark { display: grid; place-items: center; width: 44px; height: 44px; }
+.wave-mark img { width: 36px; transform-origin: 72% 88%; }
+@media (prefers-reduced-motion: no-preference) {
+  .wave-mark:is(:hover, :focus-visible) img { animation: wave .75s ease-in-out; }
+  @keyframes wave {
+    25%, 65% { transform: rotate(17deg); }
+    42%, 82% { transform: rotate(-8deg); }
   }
 }
-
-@tailwind utilities;
-
-@layer utilities {
-  .glow-hover::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    border: 2px solid transparent;
-    background: linear-gradient(
-      120deg,
-      rgba(255, 255, 255, 0.1),
-      rgba(239, 68, 68, 0.7),
-      rgba(255, 255, 255, 0.1)
-    );
-    background-size: 300% 300%;
-    animation: borderGlow 2s linear infinite;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.3s ease-in-out;
-  }
-
-  .group:hover .glow-hover::before {
-    opacity: 1;
-  }
-
-  @keyframes borderGlow {
-    0% {
-      background-position: 0% 50%;
-    }
-    100% {
-      background-position: 100% 50%;
-    }
-  }
+.dock {
+  position: fixed;
+  bottom: calc(clamp(14px, 3.3vh, 38px) + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px;
+  border-radius: 19px;
+  gap: 4px;
+  background: color-mix(in srgb, var(--panel-solid) 91%, transparent);
+  backdrop-filter: blur(16px);
+  border: 1px solid color-mix(in srgb, var(--outline) 70%, transparent);
+  box-shadow: 0 5px 28px #0002, inset 0 1px #ffffff0a;
+}
+.dock a {
+  position: relative;
+  justify-content: center;
+  width: clamp(40px, 11.6vw, 46px);
+  height: 44px;
+  color: var(--muted);
+  border-radius: 13px;
+}
+.dock svg { width: 20px; height: 20px; stroke-width: 1.7; }
+.dock a:is(:hover, :focus-visible) { color: var(--ink); background: var(--edge); }
+.dock a[aria-current] { color: #110e0b; background: var(--coral); }
+.dock a span, .portrait-hint {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  font: .73rem var(--mono);
+  padding: .4rem .58rem;
+  color: var(--ink);
+  background: var(--panel-solid);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  transition: opacity .2s;
+}
+.dock a span { bottom: calc(100% + 17px); }
+.dock .terminal-link { margin-left: 12px; }
+.dock .terminal-link::before {
+  content: "";
+  height: 20px;
+  width: 1px;
+  position: absolute;
+  left: -9px;
+  background: var(--outline);
+}
+.dock a:focus-visible span, .code-portrait:focus-visible .portrait-hint { opacity: 1; }
+@media (hover: hover) {
+  .dock a:hover span, .code-portrait:hover .portrait-hint { opacity: 1; }
 }
 
-.icon-hover-effect::before {
+/* The typographic portrait */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: max(70px, 9svh) 0 max(110px, 15svh);
+  text-align: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform 0.4s ease-in-out;
-  opacity: 0.15;
-  border-radius: 9999px;
   z-index: -1;
+  background: radial-gradient(ellipse 40% 44% at 50% 38%, #e9491610, transparent);
 }
-
-.icon-hover-effect.github:hover::before {
-  background-color: #181717;
-  transform: scaleY(1);
+.code-portrait {
+  width: min(86svh, 790px, 109vw);
+  aspect-ratio: 1400 / 760;
+  position: relative;
+  margin-top: -2svh;
+  outline-offset: -5px;
+  touch-action: manipulation;
 }
-
-.icon-hover-effect.linkedin:hover::before {
-  background-color: #0076b5;
-  transform: scaleY(1);
+.portrait-layers, .code-portrait canvas, .code-portrait svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
-
-.icon-hover-effect.gmail:hover::before {
-  background-color: #db4437;
-  transform: scaleY(1);
+.portrait-layers { mask-image: linear-gradient(black 74%, transparent 98%); isolation: isolate; }
+.tone { opacity: .52; }
+.code-portrait canvas { mix-blend-mode: screen; transition: opacity .35s; }
+html.light .tone { opacity: .84; }
+html.light .code-portrait canvas { mix-blend-mode: multiply; opacity: .77; }
+.real-photo {
+  filter: grayscale(1) contrast(1.05);
+  opacity: 0;
+  transition: opacity .35s;
 }
+@media (hover: hover) {
+  .code-portrait[aria-pressed="false"]:hover .real-photo {
+    mask-image: radial-gradient(circle at var(--x, -100px) var(--y, -100px), black 0, black 38px, transparent 82px);
+    opacity: 1;
+  }
+}
+.code-portrait[aria-pressed="true"] .real-photo, .code-portrait:disabled .real-photo { opacity: 1; }
+.code-portrait[aria-pressed="true"] canvas, html.light .code-portrait[aria-pressed="true"] canvas { opacity: 0; }
+.portrait-hint { left: 75%; top: 48%; white-space: nowrap; }
+.hero h1 {
+  font: 400 min(14.9svh, 9.5rem, 15.2vw)/.97 var(--serif);
+  letter-spacing: -.018em;
+  word-spacing: .055em;
+  margin-top: max(-3.6svh, -2.1rem);
+  z-index: 1;
+}
+.hero em { font-style: italic; }
+.role {
+  margin-top: clamp(14px, 2.4vh, 25px);
+  font-size: clamp(1.02rem, 2.45svh, 1.32rem);
+  letter-spacing: -.018em;
+  color: var(--muted);
+}
+.role strong { color: var(--ink); font-weight: 500; }
+.intro-actions {
+  justify-content: center;
+  font: .88rem var(--mono);
+  margin-top: clamp(14px, 2.4svh, 26px);
+  gap: 30px;
+}
+.intro-actions a { min-height: 44px; gap: .65rem; }
+.intro-actions a:first-child, .intro-actions a:hover { color: var(--accent); }
+.intro-actions a:hover { text-decoration: underline; text-underline-offset: .4rem; }
+.intro-actions svg { width: 16px; height: 16px; }
 
-.icon-hover-effect.whatsapp:hover::before {
-  background-color: #25d366;
-  transform: scaleY(1);
+/* Inner pages and forms */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  font: .88rem var(--mono);
+  padding: 0 1.3rem;
+  min-height: 50px;
+  border-radius: .5rem;
+  border: 1px solid transparent;
+}
+.button-primary { color: var(--canvas); background: var(--ink); }
+.button-primary:hover { color: var(--canvas); background: var(--accent); }
+.button-secondary { border-color: var(--outline); }
+.button-secondary:hover { border-color: var(--ink); }
+.button svg, .text-link svg { transition: transform .22s; }
+.button-secondary:hover svg { transform: translate(2px, -2px); }
+footer.portfolio-footer { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+.work .project-visual { border-radius: .6rem; border: 1px solid var(--edge); }
+.project-visual > svg { width: 100%; transition: transform .4s; }
+.project:has(.project-open:hover) .project-visual > svg { transform: scale(1.04); }
+.work .work-header .section-title { font-size: clamp(2.25rem, 8.5vw, 4.5rem); }
+
+@media (max-width: 44rem) {
+  .site-header { padding-inline: 6%; }
+  .wave-mark img { width: 32px; }
+  .wrap { width: 88%; }
+  .top-links { font-size: .75rem; gap: .95rem; }
+  .top-links > * { gap: .12rem; }
+  .code-portrait { width: min(132vw, 80svh); }
+  .portrait-hint { display: none; }
+  .hero h1 { font-size: min(15.75vw, 16svh); margin-top: -3vw; }
+  .role { font-size: 1rem; }
+  .intro-actions { gap: 22px; font-size: .817rem; }
+  .dock a span { font-size: .66rem; }
+  .work .work-header .section-title { font-size: 10.6vw; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
 }
