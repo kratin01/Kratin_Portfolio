@@ -107,8 +107,8 @@
     "id": 8,
     "featured": true,
     "name": "ChitChat",
-    "summary": "Find people by name, see who’s online and exchange messages in real time.",
-    "description": "Find someone by name, see when they’re online and pick up a conversation where you left off. Socket.IO delivers messages and presence updates.",
+    "summary": "One-to-one chats with live typing indicators, read receipts and custom avatars.",
+    "description": "Find friends by name or username, switch chats without losing your draft and filter by unread messages or online contacts. Sign in with Google or connect it to an existing profile to keep your conversations.",
     "github": "https://github.com/kratin01/chitchat",
     "live": "https://chitchat-g8ts.onrender.com/",
     "tech": [
@@ -116,9 +116,8 @@
       "Express.js",
       "Mongoose",
       "Socket.io",
-      "Zustand",
-      "Tailwind CSS",
-      "Framer Motion",
+      "Google Identity Services",
+      "MongoDB",
       "React Router"
     ]
   },
