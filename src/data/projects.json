@@ -30,8 +30,8 @@
     "id": 11,
     "featured": true,
     "name": "DevConnect",
-    "summary": "Find other developers, exchange connection requests and chat in real time.",
-    "description": "DevConnect lets developers share their skills and message each other once a connection is accepted. Try it with your own account or use the guest demo on the homepage to explore sample profiles and simulated chats.",
+    "summary": "Find a project partner by skill, send an introduction and chat in real time.",
+    "description": "Search developer profiles by skill or project, bookmark people and send a personal note with a connection request. Sign in with Google or try the guest demo with fictional profiles and simulated chats.",
     "github": "https://github.com/kratin01/DevConnect-Backend",
     "frontend": "https://github.com/kratin01/DevConnect",
     "live": "https://kratin-devconnect.onrender.com/",
@@ -39,11 +39,10 @@
       "React",
       "Node.js",
       "Socket.io",
-      "Redux",
+      "Google Identity Services",
       "Express.js",
       "MongoDB",
-      "Render",
-      "Tailwind CSS"
+      "Render"
     ]
   },
   {
