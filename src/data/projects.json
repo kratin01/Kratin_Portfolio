@@ -89,18 +89,17 @@
     "id": 9,
     "featured": true,
     "name": "FitMe AI",
-    "summary": "Choose a workout program and plan a week around the days you have free.",
-    "description": "Pick one of three programs and adjust the training days to suit your schedule. The weekly planner works without a microphone or an account. Voice coaching uses Vapi when available.",
+    "summary": "Build a weekly workout by voice, keyboard or tap. Listen to your plan or take it with you.",
+    "description": "Tell the coach your goal, training days and available time. It asks about any missing details, then reads your routine aloud. Download the plan as a guest, save it to your profile or customize a sample program.",
     "github": "https://github.com/kratin01/FitMe-ai",
     "live": "https://fit-me-ai-nu.vercel.app/",
     "tech": [
       "Next.js",
       "Tailwind CSS",
       "TypeScript",
-      "Gemini AI",
+      "Web Speech API",
       "Shadcn UI",
       "Clerk",
-      "Vapi",
       "Convex"
     ]
   },
