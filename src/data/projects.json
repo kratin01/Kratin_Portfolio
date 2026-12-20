@@ -51,7 +51,7 @@
     "featured": true,
     "name": "XpenseMate",
     "summary": "Scan receipts, plan a budget and see where your money goes each month.",
-    "description": "A full-stack personal finance manager to track expenses, manage budgets, and visualize spending. Features include authentication, transaction management, receipt OCR, analytics dashboard, and responsive UI.",
+    "description": "Scan receipts, set a monthly spending limit and explore six months of expenses. Filter transactions by category or date and export the results to CSV. Try it with sample data or sign in with Google.",
     "github": "https://github.com/kratin01/ExpenseMate",
     "live": "https://expensemate-i8ru.onrender.com/",
     "tech": [
@@ -59,7 +59,7 @@
       "Node.js",
       "Express.js",
       "Tesseract.js",
-      "Tailwind CSS",
+      "Google Identity Services",
       "Vite",
       "MongoDB",
       "JWT"
