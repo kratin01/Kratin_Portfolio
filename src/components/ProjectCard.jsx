@@ -34,7 +34,7 @@ export default function ProjectCard({ project, featured = false }) {
           <ul>{tech.map(item => <li key={item}>{item}</li>)}</ul>
           <div className="project-actions">
             {live && <a className="button button-primary" href={live} target="_blank" rel="noopener noreferrer">
-              Live demo <ArrowUpRight size={18} />
+              {name === "MeSarva" ? "Open MeSarva" : "Live demo"} <ArrowUpRight size={18} />
             </a>}
             {github && <a className="button button-secondary" href={github} target="_blank" rel="noopener noreferrer">
               <FiGithub size={18} /> {frontend ? "Backend" : "Source code"}

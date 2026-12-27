@@ -2,12 +2,12 @@
   {
     "id": 12,
     "featured": true,
-    "name": "SaarthiOS",
-    "summary": "Log meals and expenses in one voice message, even when you mix Hindi and English.",
-    "description": "Say “Lunch mein do roti khayi, ₹250 lage” and SaarthiOS logs two rotis and a ₹250 expense. It also imports receipts and statements and tracks investments and subscriptions. It works with 11 AI providers. Zod validates each plan before the app writes to MongoDB.",
-    "github": "https://github.com/kratin01/SaarthiOS",
-    "frontend": "https://github.com/kratin01/SaarthiOS_Web",
-    "live": "https://saarthios.space/",
+    "name": "MeSarva",
+    "summary": "One voice note logs lunch and its cost. Build a custom tracker for anything from reading to workouts.",
+    "description": "I built MeSarva so you can say “Lunch mein 2 roti aur paneer khaya, ₹180 lage” and get a meal estimate and a ₹180 expense from one message. It also tracks subscriptions and investments, imports receipts and supports custom habits. Zod validates each plan before the app writes to MongoDB.",
+    "github": "https://github.com/kratin01/MeSarva",
+    "frontend": "https://github.com/kratin01/MeSarva_Web",
+    "live": "https://mesarva.com/",
     "tech": [
       "Gemini AI",
       "React",
